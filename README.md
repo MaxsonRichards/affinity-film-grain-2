@@ -1,6 +1,6 @@
 # MR Film Grain 3.0
 
-MR Film Grain is a free, open-source script for Affinity. It puts grain on a separate pixel layer and saves the settings there, so you can come back and adjust it later. Try one of the 16 presets first, or mix two grain algorithms if you want more control over how the texture is built.
+MR Film Grain is a free, open-source film grain script for Affinity 3.3+. It includes 16 presets and nine grain algorithms that can run in either of two independently configurable engines. The script applies grain to a separate pixel layer and stores the settings on that layer for later editing.
 
 **[Download MR Film Grain 3.0 (.afscripts)](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/download/v3.0.0/MRFilmGrain3.0.afscripts)**
 
@@ -8,21 +8,25 @@ MR Film Grain is a free, open-source script for Affinity. It puts grain on a sep
 
 ## Installation
 
-You'll need **Affinity 3.3 or later** with scripting enabled and an RGB/8 or RGB/16 document.
+Requires **Affinity 3.3 or later** with scripting enabled. Supported document formats are **RGB/8** and **RGB/16**.
 
 1. Download [MRFilmGrain3.0.afscripts](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/download/v3.0.0/MRFilmGrain3.0.afscripts).
 2. In Affinity, open **Scripts Library** and choose **Import Scripts…** from the panel menu.
-3. Select the downloaded file. If Affinity prompts you the first time you run it, choose **Trust & Run**.
+3. Select the downloaded file. On first run, choose **Trust & Run** if prompted.
 
-You can also run the [JavaScript source](MRFilmGrain.js) in Affinity's script editor or install it with [Affinity Script Manager](https://github.com/JiriKrblich/Affinity-script-manager).
+The [JavaScript source](MRFilmGrain.js) can also be run in Affinity's script editor or installed with [Affinity Script Manager](https://github.com/JiriKrblich/Affinity-script-manager).
+
+## Usage
+
+Run **MR Film Grain 3.0**, select a preset under **Style** or configure the two grain engines, then click **OK**. The script creates a pixel layer named **MR Film Grain 3** in **Linear Light** blend mode.
+
+To edit an existing effect, run the script again on the same canvas or artboard. Keep the grain layer at the top level of its canvas or artboard so the script can locate it. In a document with multiple artboards, select the artboard or one of its layers before running the script. Each artboard stores its own settings.
+
+**Cancel** discards preview changes. **Undo** reverts an applied change. To replace a 2.0 effect, hide or remove its layer and apply 3.0 as a new layer.
 
 ## Before & after
 
-The examples use customized presets with stronger grain so the difference is visible on GitHub. Click an image to open its file page and download the original PNG.
-
 ### Fine 65mm on a portrait
-
-Look for the fine grain on the dark jacket and in the soft shadows around the face.
 
 **Before**
 
@@ -36,8 +40,6 @@ Photo by [Dishant Chudasama on Pexels](https://www.pexels.com/photo/abstract-nig
 
 ### Coarse 16mm on a night photo
 
-The larger grain is easiest to see in the trees and the dark water around the reflections.
-
 **Before**
 
 [![Zell am See at night before grain](images/Lake_Before.png)](images/Lake_Before.png)
@@ -50,8 +52,6 @@ Photo by [Martin Leitgeb on Pexels](https://www.pexels.com/photo/scenic-night-vi
 
 ### Classic 35mm on geometric artwork
 
-Check the lit faces of the panels. The grain gives those smooth areas some texture while the pattern stays clearly defined.
-
 **Before**
 
 [![Panels before grain](images/Panels_Before.png)](images/Panels_Before.png)
@@ -62,8 +62,6 @@ Check the lit faces of the panels. The grain gives those smooth areas some textu
 
 ### Velvet on a gradient
 
-The grain stays soft across the transition from cyan through red.
-
 **Before**
 
 [![Gradient before grain](images/Gradient_Before.png)](images/Gradient_Before.png)
@@ -72,95 +70,87 @@ The grain stays soft across the transition from cyan through red.
 
 [![Gradient with customized Velvet grain](images/Gradient_After_Velvet.png)](images/Gradient_After_Velvet.png)
 
-## Usage
-
-Open a document and run **MR Film Grain 3.0**. Pick a **Style** preset or adjust the **Primary grain** and **Secondary grain** settings, then click **OK**. Affinity applies the result on a pixel layer called **MR Film Grain 3** using the **Linear Light** blend mode.
-
-Run the script again in the same canvas or artboard to reopen the settings. Keep the grain layer at the top level of that canvas or artboard so the script can find it. In a document with several artboards, select an artboard or one of its layers before running the script. Each artboard gets its own grain layer and settings.
-
-**Cancel** discards preview changes. Use **Undo** after clicking **OK** to revert the applied change. If you're switching from 2.0, hide or remove the old grain layer before applying 3.0. Layers made with 2.0 keep their original settings and need to be replaced manually.
-
 ## Controls
-
-Start with **Scale** and **Amount**. Scale sets the size of the grain, and Amount sets the opacity of the grain layer. If you like the scale but want more separation between the light and dark parts of the texture, raise **Contrast**. Use **Tonal response** when the grain looks good in one part of the image but needs to be lighter in another. You can set its strength separately in blacks, shadows, midtones, highlights, and whites.
 
 ### Grain structure
 
-Each engine has its own algorithm, scale, and seed. Set **Secondary mix** to 0% to use just the primary engine. Try a fine primary grain with a coarser secondary grain, then bring the second one in gradually. The mix controls what share of the combined variance comes from each engine.
+Each engine has its own algorithm, scale, and seed. **Secondary mix** controls how much of the combined variance comes from the secondary engine. At 0% only the primary engine contributes. At 100% only the secondary contributes.
 
-| Control | What it does |
+| Control | Function |
 | --- | --- |
-| Scale | Sets grain size from 0.1 to 128. At 1, the grain is roughly the size of Affinity's Add Noise. |
-| Seed | Changes the pattern. The same seed and settings reproduce it. |
-| Density / coverage | Sets how much of the surface the particles or structures cover. |
-| Size variation | Controls how much particle sizes differ. |
-| Clustering | Groups particles together. |
-| Irregularity | Changes the shape of individual particles or structures. |
+| Scale | Sets grain size from 0.1 to 128. A scale of 1 approximates the grain size of Affinity's Add Noise filter. |
+| Seed | Selects a reproducible grain pattern. |
+| Density / coverage | Sets particle concentration or surface coverage. |
+| Size variation | Sets the spread of particle sizes. |
+| Clustering | Controls how strongly particles group together. |
+| Irregularity | Varies the shape of particles or other grain structures. |
 | Softness | Softens the grain structure. |
 
-The available controls depend on the algorithm. Some offer bandwidth and spectral shaping, directionality and orientation, or octaves, persistence, and lacunarity. At very small scales, some particle-shape controls have less visible effect.
+Additional controls depend on the algorithm. Gabor offers bandwidth and orientation, for example, while Fractal exposes octaves, persistence, and lacunarity. Particle-shape controls have less visible effect at subpixel scales.
 
 ### Strength and color
 
-| Control | What it does |
+**Tonal response** controls the strength of the effect in blacks, shadows, midtones, highlights, and whites.
+
+| Control | Function |
 | --- | --- |
-| Amount | Sets grain layer opacity from 0–100%. |
-| Contrast | Sets contrast within the grain itself from 0–300%. |
-| Chroma | Adds color variation from 0–100%, taking the underlying luminance into account. |
-| Chroma scale | Sets the size of the color variation from 25–300% of the grain scale. |
-| Polarity | Shifts the balance toward darker or lighter grain, from −100% to 100%. |
-| Scale relative to canvas | Scales both engines with canvas area, using 1440 × 1920 as the reference. Off by default, so a given scale produces the same grain size in pixels across canvases and artboards. |
-| Live texture preview | Regenerates the texture as you edit. Turn it off to defer texture generation until you apply the changes or turn it back on. |
+| Amount | Grain layer opacity, 0–100%. |
+| Contrast | Contrast within the grain pattern, 0–300%. Independent of layer opacity. |
+| Chroma | Luminance-aware color variation, 0–100%. |
+| Chroma scale | Scale of the color variation, 25–300% of the grain scale. |
+| Polarity | Bias toward darker or lighter grain, −100% to 100%. |
+| Scale relative to canvas | Scales both engines using a 1440 × 1920 reference. Off by default, which keeps grain size consistent in pixels across canvases and artboards. |
+| Live texture preview | Updates the texture as settings change. Disable it to defer rendering until you apply the effect or re-enable live preview. |
 
 ### Algorithms
 
-| Algorithm | What to expect |
+| Algorithm | Grain structure |
 | --- | --- |
-| Photographic Emulsion | Film-like grain with texture at more than one scale. |
+| Photographic Emulsion | Multiscale grain inspired by film emulsion. |
 | Silver Halide | Irregular particles inspired by silver-based emulsions. |
-| Gaussian | Statistical noise you can spread over a larger area with Scale. |
+| Gaussian | Gaussian-distributed noise with adjustable spatial scale. |
 | Uniform | Noise with a uniform value distribution. |
-| Blue Noise | Fine texture with less variation at low frequencies. |
+| Blue Noise | High-frequency texture with reduced low-frequency variation. |
 | Fractal | Noise layered across several scales. |
-| Cellular | Cell-like shapes. |
-| Gabor | Texture with a controllable direction and frequency range. |
-| Sparse | Isolated particles and clusters, useful for distressing. |
+| Cellular | Organic cellular patterns. |
+| Gabor | Directional texture with adjustable bandwidth. |
+| Sparse | Isolated particles or clusters. |
 
-The renderer generates the texture from pixel coordinates using a reproducible seed. At fine scales, the photographic engines use statistical synthesis and spatial filtering. At larger scales, they generate individual grain particles. The script renders at the document's pixel dimensions with 16-bit precision internally, then adapts the result for RGB/8 or RGB/16.
+The photographic engines combine statistical synthesis and spatial filtering at fine scales with explicit particle generation at larger scales. Seeded sampling makes the result repeatable at the same settings and coordinates. Grain is generated at native resolution with 16-bit precision internally, then adapted for the document's bit depth.
 
 ## Presets
 
-| Style | When to try it |
+| Style | Character |
 | --- | --- |
-| Default | A starting point for general photo grain. |
-| Micrograin | When you want the texture barely visible. |
-| Fine Emulsion | Subtle grain on a photo or illustration. |
+| Default | Balanced photographic grain. |
+| Micrograin | Very fine, low-visibility texture. |
+| Fine Emulsion | Subtle photographic grain. |
 | Fine 65mm | Fine, dual-scale grain inspired by large-format film. |
-| Classic 35mm | Medium-grained texture for photos or artwork. |
-| Coarse 16mm | Larger, more obvious grain. |
+| Classic 35mm | Medium-scale photographic grain. |
+| Coarse 16mm | Pronounced, coarse film grain. |
 | High-Speed B&W | Strong monochrome grain. |
-| Silver Emulsion | Irregular particles with more visible structure. |
-| Color Negative | Subtle color variation in the grain. |
-| Dual Emulsion | Fine and coarse photographic grain together. |
-| Velvet | Soft grain on smooth surfaces or gradients. |
-| Crisp Digital | A sharp texture similar to Add Noise. |
+| Silver Emulsion | Irregular grain with visible particle structure. |
+| Color Negative | Grain with restrained color variation. |
+| Dual Emulsion | A mix of fine and coarse photographic grain. |
+| Velvet | Soft, multiscale texture. |
+| Crisp Digital | Sharp noise similar to Add Noise. |
 | Gradient Dither | Low-strength blue noise for gradients. |
 | Grit | Dense, pronounced texture. |
-| Distressed | Irregular clusters for a worn surface. |
-| Cellular Texture | A visible cell pattern. |
+| Distressed | Irregular clusters with a worn appearance. |
+| Cellular Texture | Defined cellular pattern. |
 
-The film presets are interpretations. **Gradient Dither** can help reduce visible banding when you apply it before quantization. Existing banding has already lost tonal detail.
+**Gradient Dither** can reduce visible banding when applied before quantization.
 
 ## Compatibility and performance
 
-Development testing covered Windows and iPad. macOS is still unverified. Full-resolution grain can take longer to render on a large canvas, especially with two engines or color grain. If the dialog feels slow, turn off **Live texture preview** while you adjust settings. On older iPads, Affinity has occasionally closed the script dialog during tests with large canvases.
+Development testing covered Windows and iPad. macOS remains unverified. Large canvases, dual-engine presets, and color grain can increase rendering time and memory use. Disable **Live texture preview** if changing settings is slow. Affinity has occasionally closed the script dialog on older iPads during tests with large canvases.
 
-The script caps a regular canvas at 33,554,432 pixels and an individual artboard at 8,388,608 pixels. Both have a 16,384-pixel limit per side. On an artboard, each backing bitmap is limited to 256 MiB. Affinity sometimes allocates a bitmap larger than the artboard you see, so a document can reach the memory limit even when the visible artboard is within the pixel limit.
+Regular canvases are limited to 33,554,432 pixels and individual artboards to 8,388,608 pixels, with a maximum of 16,384 pixels per side. Each artboard backing bitmap is limited to 256 MiB. Affinity can allocate a bitmap larger than the visible artboard, so the memory limit can apply before the pixel limit is reached.
 
 ## Previous versions
 
-You can still download [version 2.0.1](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/tag/v2.0.1) or get the [original Film Grain macro](https://github.com/MaxsonRichards/affinity-film-grain).
+[Version 2.0.1](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/tag/v2.0.1) · [Original Film Grain macro](https://github.com/MaxsonRichards/affinity-film-grain)
 
 ## License
 
-MR Film Grain is free under the [MIT License](LICENSE). It's an independent project with no Affinity or Canva affiliation.
+Released under the [MIT License](LICENSE). MR Film Grain is an independent project with no Affinity or Canva affiliation.
