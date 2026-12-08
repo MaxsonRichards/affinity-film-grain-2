@@ -28,7 +28,7 @@ Fine, multilayered emulsion gives the portrait an organic cinematic texture.
 
 [![Portrait with customized Fine 65mm grain](images/Woman_After_Fine65mm.png)](images/Woman_After_Fine65mm.png)
 
-Original photograph: Dishant Chudasama, via Pexels.
+Original photograph: [Dishant Chudasama, via Pexels](https://www.pexels.com/photo/abstract-nighttime-portrait-with-motion-blur-effect-40129515/).
 
 ### Classic 35mm — graphic texture
 
