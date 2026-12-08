@@ -24,6 +24,8 @@ To edit an existing effect, run the script again on the same canvas or artboard.
 
 **Cancel** discards preview changes. **Undo** reverts an applied change. To replace a 2.0 effect, hide or remove its layer and apply 3.0 as a new layer.
 
+[![MR Film Grain 3.0.2 dialog showing the grain engines, preset menu, strength and color, and tonal response controls](images/MRFilmGrain_Interface.png)](images/MRFilmGrain_Interface.png)
+
 ## Before & after
 
 ### Fine 65mm on a portrait
