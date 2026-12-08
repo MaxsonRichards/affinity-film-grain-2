@@ -149,7 +149,7 @@ Regular canvases are limited to 33,554,432 pixels and individual artboards to 8,
 
 ## Previous versions
 
-[Version 2.0.1](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/tag/v2.0.1) · [Original Film Grain macro](https://github.com/MaxsonRichards/affinity-film-grain)
+[Version 2.0.1](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/tag/v2.0.1)
 
 ## License
 
