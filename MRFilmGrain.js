@@ -1,11 +1,11 @@
 /**
- * name: MR Film Grain 3.0
+ * name: MR Film Grain 3.0.1
  * description: Advanced dual-engine procedural film grain with nine grain algorithms, customizable texture synthesis, and built-in presets for Affinity 3.3+.
- * version: 3.0.0
+ * version: 3.0.1
  * author: Maxson Richards
  */
 'use strict';
-const MR3_VERSION='3.0.0';
+const MR3_VERSION='3.0.1';
 const MR3_TYPES=['Photographic Emulsion','Silver Halide','Gaussian','Uniform','Blue Noise','Fractal','Cellular','Gabor','Sparse'];
 const MR3_TAG='MRFilmGrain3.settings';
 const MR3_TAU=2*Math.PI;
@@ -743,7 +743,7 @@ function mr3Dialog(){
         ownedHistory=doc.history.position;
         if(target.board)mapper=mr3ArtboardMapper(doc,node,target,spec);
         const replacementFor=o=>{const bitmap=bitmapFor(o);return mapper?mapper.map(bitmap):bitmap;};
-        const dlg=Dialog.create('MR Film Grain 3.0');dlg.initialWidth=850;
+        const dlg=Dialog.create('MR Film Grain '+MR3_VERSION);dlg.initialWidth=850;
         const add=(g,label,value,min,max,precision=0,slider=true)=>{const c=g.addUnitValueEditor(label,UnitType.Number,UnitType.Number,value,min,max).setPrecision(precision);if(slider)c.setShowPopupSlider(true);return c;};
         const pcol=dlg.addColumn(),scol=dlg.addColumn(),global=dlg.addColumn();
         const presetGroup=global.addGroup('Preset');
@@ -788,7 +788,7 @@ function mr3Dialog(){
         };
         const updateEnabled=function(c,on){
             const keys=MR3_ENGINE_CONTROLS[MR3_TYPES[c.type.selectedIndex]]||[];
-            for(const k of Object.keys(c)){const relevantControl=['type','size','seed'].includes(k)||keys.includes(k);enabled(c[k],on&&relevantControl);visible(c[k],on&&relevantControl);}
+            for(const k of Object.keys(c)){const relevantControl=['type','size','seed'].includes(k)||keys.includes(k);enabled(c[k],on&&relevantControl);visible(c[k],relevantControl);}
         };
         const readEngine=function(c){
             const p={type:MR3_TYPES[c.type.selectedIndex],size:c.size.value,seed:c.seed.value,orientation:c.orientation.value,octaves:c.octaves.value,lacunarity:c.lacunarity.value};

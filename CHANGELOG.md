@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1
+
+- Fixed the Secondary Mix slider closing when crossing 0%. The primary and secondary controls stay visible and are disabled when their engine contributes 0%. Changing the grain type still updates which controls are shown.
+
 ## 3.0.0
 
 - Added nine grain algorithms and two engines with independent algorithm, scale, seed, and shape settings. **Secondary mix** sets each engine's share of the combined variance.
