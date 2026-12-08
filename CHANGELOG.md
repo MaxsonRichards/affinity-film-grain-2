@@ -2,22 +2,18 @@
 
 ## 3.0.0
 
-A complete rewrite of MR Film Grain with a new procedural synthesis engine and a redesigned editing workflow.
+Version 3 rebuilds how the script generates grain and how you edit it in Affinity.
 
-- Nine distinct grain algorithms, including photographic emulsion, silver halide, blue noise, fractal, cellular, Gabor and sparse particle synthesis.
-- Two independently configurable engines with variance-balanced mixing.
-- Independent scale, density, size variation, clustering, irregularity, softness and algorithm-specific controls.
-- Contrast up to 300%, independent chroma scale, polarity and five-point tonal response.
-- Sixteen built-in configurations, including Fine 65mm, Classic 35mm, Coarse 16mm, Gradient Dither and Distressed.
-- Native-resolution 16-bit synthesis, adapted to RGB/8 and RGB/16 documents.
-- Consistent default pixel scaling across artboards, with optional canvas-relative scaling.
-- Native pixel layers on artboards, with in-place bitmap updates and saved layer settings.
-- Live/deferred texture preview, preset recognition and reset to defaults.
-- Memory-budgeted caches, reusable rendering buffers and raster validation safeguards.
+- Pick from nine algorithms, including photographic emulsion, silver halide, blue noise, Gabor, and sparse particle grain. The two grain engines have their own algorithm, scale, seed, and shape settings. The mix controls the secondary engine's share of the combined variance.
+- Adjust the grain's contrast up to 300% independently of layer opacity. Set the chroma scale and polarity, and tune the grain separately in blacks, shadows, midtones, highlights, and whites.
+- Start from one of 16 presets. The Style menu recognizes matching settings, switches to Custom as you edit, and lets you return to the defaults.
+- Grain is generated at native pixel resolution with 16-bit precision internally, then adapted for RGB/8 or RGB/16. Scale is fixed in pixels by default. Turn on **Scale relative to canvas** if you want the grain to grow with the canvas or artboard.
+- Artboards get their own pixel layers and saved settings. The script updates the bitmap in place when it can reuse the existing layer.
+- Turn off **Live texture preview** to defer rendering while you make changes. The renderer reuses buffers, caps cache memory, and checks raster sizes before allocating them.
 
-**Installation:** Import `MRFilmGrain3.0.afscripts` using Affinity's Scripts Library. The JavaScript source is available separately.
+To install, import `MRFilmGrain3.0.afscripts` through Affinity's Scripts Library. You'll need Affinity 3.3 or later with scripting enabled. You can also use the [JavaScript source](MRFilmGrain.js).
 
-Requires Affinity 3.3+ with scripting enabled. Version 2.0 grain layers are not automatically migrated.
+If you're upgrading from 2.0, hide or remove the old grain layer and run 3.0 to create a new one.
 
 ## 2.0.1 and earlier
 
