@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.2
+
+- Added **Hybrid Emulsion**, a 50/50 blend of Photographic Emulsion and Gaussian grain at 50% Amount. The preset uses monochrome grain with a flat tonal response.
+
 ## 3.0.1
 
 - Fixed the Secondary Mix slider closing when crossing 0%. The primary and secondary controls stay visible and are disabled when their engine contributes 0%. Changing the grain type still updates which controls are shown.

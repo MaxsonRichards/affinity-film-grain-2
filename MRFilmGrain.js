@@ -1,11 +1,11 @@
 /**
- * name: MR Film Grain 3.0.1
+ * name: MR Film Grain 3.0.2
  * description: Advanced dual-engine procedural film grain with nine grain algorithms, customizable texture synthesis, and built-in presets for Affinity 3.3+.
- * version: 3.0.1
+ * version: 3.0.2
  * author: Maxson Richards
  */
 'use strict';
-const MR3_VERSION='3.0.1';
+const MR3_VERSION='3.0.2';
 const MR3_TYPES=['Photographic Emulsion','Silver Halide','Gaussian','Uniform','Blue Noise','Fractal','Cellular','Gabor','Sparse'];
 const MR3_TAG='MRFilmGrain3.settings';
 const MR3_TAU=2*Math.PI;
@@ -56,6 +56,11 @@ const MR3_PRESETS=[
     ['Silver Emulsion',{primary:{type:'Silver Halide',size:6,density:0.48,variation:0.5,softness:0.35},amount:0.4,polarity:-0.12}],
     ['Color Negative',{primary:{size:3.8,variation:0.48,softness:0.48},amount:0.34,color:0.20,colorScale:1.25}],
     ['Dual Emulsion',{primary:{size:7,variation:0.45,irregularity:0.4},secondary:{type:'Photographic Emulsion',size:1.2,softness:0.2},mix:0.35,amount:0.36}],
+    ['Hybrid Emulsion',{
+        primary:{type:'Photographic Emulsion',size:2,seed:1,density:0.60,variation:0.35,clustering:0.20,irregularity:0.25,softness:0.40},
+        secondary:{type:'Gaussian',size:1,seed:2,softness:0.40},
+        mix:0.50,amount:0.50,contrast:1,color:0,colorScale:1,polarity:0,tones:[1,1,1,1,1]
+    }],
     ['Velvet',{primary:{type:'Gaussian',size:5.5,softness:0.85},secondary:{type:'Gaussian',size:1.4,softness:0.5},mix:0.18,amount:0.22}],
     ['Crisp Digital',{primary:{type:'Gaussian',size:0.1,softness:0},amount:1,contrast:1.67,tones:[1,1,1,1,1]}],
     ['Gradient Dither',{primary:{type:'Blue Noise',size:0.3,softness:0,bandwidth:1},amount:0.02,contrast:0.65,tones:[1,1,1,1,1]}],

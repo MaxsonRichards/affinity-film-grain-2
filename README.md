@@ -1,8 +1,8 @@
 # MR Film Grain 3.0
 
-MR Film Grain is a free, open-source film grain script for Affinity 3.3+. It includes 16 presets and nine grain algorithms that can run in either of two independently configurable engines. The script applies grain to a separate pixel layer and stores the settings on that layer for later editing.
+MR Film Grain is a free, open-source film grain script for Affinity 3.3+. It includes 17 presets and nine grain algorithms that can run in either of two independently configurable engines. The script applies grain to a separate pixel layer and stores the settings on that layer for later editing.
 
-**[Download MR Film Grain 3.0.1 (.afscripts)](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/download/v3.0.1/MRFilmGrain3.0.1.afscripts)**
+**[Download MR Film Grain 3.0.2 (.afscripts)](https://github.com/MaxsonRichards/mr-film-grain/releases/download/v3.0.2/MRFilmGrain3.0.2.afscripts)**
 
 [Before & after](#before--after) · [Controls](#controls) · [JavaScript source](MRFilmGrain.js) · [Changelog](CHANGELOG.md)
 
@@ -10,7 +10,7 @@ MR Film Grain is a free, open-source film grain script for Affinity 3.3+. It inc
 
 Requires **Affinity 3.3 or later** with scripting enabled. Supported document formats are **RGB/8** and **RGB/16**.
 
-1. Download [MRFilmGrain3.0.1.afscripts](https://github.com/MaxsonRichards/affinity-film-grain-2/releases/download/v3.0.1/MRFilmGrain3.0.1.afscripts).
+1. Download [MRFilmGrain3.0.2.afscripts](https://github.com/MaxsonRichards/mr-film-grain/releases/download/v3.0.2/MRFilmGrain3.0.2.afscripts).
 2. In Affinity, open **Scripts Library** and choose **Import Scripts…** from the panel menu.
 3. Select the downloaded file. On first run, choose **Trust & Run** if prompted.
 
@@ -18,7 +18,7 @@ The [JavaScript source](MRFilmGrain.js) can also be run in Affinity's script edi
 
 ## Usage
 
-Run **MR Film Grain 3.0.1**, select a preset under **Style** or configure the two grain engines, then click **OK**. The script creates a pixel layer named **MR Film Grain 3** in **Linear Light** blend mode.
+Run **MR Film Grain 3.0.2**, select a preset under **Style** or configure the two grain engines, then click **OK**. The script creates a pixel layer named **MR Film Grain 3** in **Linear Light** blend mode.
 
 To edit an existing effect, run the script again on the same canvas or artboard. Keep the grain layer at the top level of its canvas or artboard so the script can locate it. In a document with multiple artboards, select the artboard or one of its layers before running the script. Each artboard stores its own settings.
 
@@ -132,6 +132,7 @@ The photographic engines combine statistical synthesis and spatial filtering at 
 | Silver Emulsion | Irregular grain with visible particle structure. |
 | Color Negative | Grain with restrained color variation. |
 | Dual Emulsion | A mix of fine and coarse photographic grain. |
+| Hybrid Emulsion | An even mix of fine photographic emulsion and Gaussian grain, at 50% layer opacity. |
 | Velvet | Soft, multiscale texture. |
 | Crisp Digital | Sharp noise similar to Add Noise. |
 | Gradient Dither | Low-strength blue noise for gradients. |
